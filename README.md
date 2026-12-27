@@ -21,7 +21,7 @@
 通过以下命令运行本分叉的安装脚本：
 
 ```powershell
-Set-ExecutionPolicy rem -s c;iwr -useb https://ghproxy.io/https://raw.githubusercontent.com/star2000/scoop/master/install.ps1 | iex
+Set-ExecutionPolicy rem -s c;iwr -useb https://cdn.jsdelivr.net/gh/star2000/scoop@master/install.ps1 | iex
 ```
 
 <p align="center">

@@ -1,7 +1,7 @@
 function ConvertTo-MirrorUrl ($Url) {
     $map = @{
-        '//github.com/'                = '//ghfast.top/https://github.com/';
-        '//raw.githubusercontent.com/' = '//ghfast.top/https://raw.githubusercontent.com/'
+        '//github.com/'                = '//ghproxy.io/https://github.com/';
+        '//raw.githubusercontent.com/' = '//ghproxy.io/https://raw.githubusercontent.com/'
     }
     if ($map.Keys | Where-Object { $Url -match $_ }) {
         if ($null -eq $env:SCOOP_INGFW) {

@@ -120,11 +120,21 @@ function Expand-7zipArchive {
         }
     }
     if (!$IsTar -and $ExtractDir) {
-        movedir "$DestinationPath\$ExtractDir" $DestinationPath | Out-Null
-        # Remove temporary directory if it is empty
-        $ExtractDirTopPath = [string] "$DestinationPath\$($ExtractDir -replace '[\\/].*')"
-        if ((Get-ChildItem -Path $ExtractDirTopPath -Force -ErrorAction Ignore).Count -eq 0) {
-            Remove-Item -Path $ExtractDirTopPath -Recurse -Force -ErrorAction Ignore
+        $ExtractDirPath = "$DestinationPath\$ExtractDir"
+        if (!(Test-Path $ExtractDirPath -PathType Container)) {
+            # Some releases flatten their archive without updating extract_dir in the manifest.
+            $ArgList = $ArgList | Where-Object { $_ -notlike '-ir!*' }
+            $Status = Invoke-ExternalCommand $7zPath $ArgList -LogPath $LogPath
+            if (!$Status) {
+                abort "Failed to extract files from $Path.`nLog file:`n  $(friendly_path $LogPath)`n$(new_issue_msg $app $bucket 'decompress error')"
+            }
+        } else {
+            movedir $ExtractDirPath $DestinationPath | Out-Null
+            # Remove temporary directory if it is empty
+            $ExtractDirTopPath = [string] "$DestinationPath\$($ExtractDir -replace '[\\/].*')"
+            if ((Get-ChildItem -Path $ExtractDirTopPath -Force -ErrorAction Ignore).Count -eq 0) {
+                Remove-Item -Path $ExtractDirTopPath -Recurse -Force -ErrorAction Ignore
+            }
         }
     }
     if (Test-Path $LogPath) {

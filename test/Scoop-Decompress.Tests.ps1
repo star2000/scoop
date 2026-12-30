@@ -86,6 +86,11 @@ Describe 'Decompression function' -Tag 'Scoop', 'Windows', 'Decompress' {
             (Get-ChildItem "$to\keep").Count | Should -Be 1
         }
 
+        It 'extract flat archives when "extract_dir" is missing' {
+            $to = test_extract 'Expand-7zipArchive' "$working_dir\ZipTest.zip" $false 'missing-directory'
+            "$to\empty" | Should -Exist
+        }
+
         It 'extract nested compressed file' {
             # file ext: tgz
             $to = test_extract 'Expand-7zipArchive' $test2
